@@ -1,0 +1,164 @@
+@charset "UTF-8";
+/* products.css */
+
+.product-listing-section {
+    background-color: var(--light-gray);
+    padding: var(--padding-lg) 0;
+}
+
+.product-page-content {
+    display: flex;
+    gap: var(--margin-lg);
+    align-items: flex-start; /* Align items to the top */
+}
+
+.filter-sidebar {
+    flex: 0 0 280px; /* Fixed width sidebar, slightly wider for content */
+    background-color: var(--white);
+    padding: var(--padding-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    position: sticky; /* Make sidebar sticky */
+    top: calc(var(--header-height) + 20px); /* Stick below header with some margin */
+    z-index: 999; /* Ensure it's above main content but below header */
+}
+
+.filter-sidebar h3 {
+    font-size: 1.6em;
+    color: var(--primary-color);
+    margin-bottom: var(--margin-md);
+    text-align: center;
+    position: relative;
+}
+
+.filter-sidebar h3::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.filter-group {
+    margin-bottom: var(--margin-md);
+}
+
+.filter-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.filter-group input[type="text"],
+.filter-group input[type="number"],
+.filter-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--dark-gray);
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-group input[type="text"]:focus,
+.filter-group input[type="number"]:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.filter-group input[type="number"] {
+    width: calc(50% - 5px); /* Two inputs side by side */
+    display: inline-block;
+}
+
+.filter-group input[type="number"]:first-of-type {
+    margin-right: var(--margin-sm);
+}
+
+.filter-btn, .clear-filters-btn {
+    width: 100%;
+    margin-top: var(--margin-sm);
+    padding: 12px;
+    font-size: 1.1em;
+}
+
+.clear-filters-btn {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.clear-filters-btn:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+.product-grid-full {
+    flex: 1; /* Takes remaining space */
+    display: grid;
+    /* Adjusted to potentially fit 10 columns for a very wide screen if desired,
+       but auto-fit ensures responsiveness */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Adjusted min-width for 10-column potential */
+    gap: 30px;
+}
+
+.no-products-message {
+    grid-column: 1 / -1; /* Span across all columns */
+    text-align: center;
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    padding: var(--padding-lg);
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+/* Reusing product-card styles from home.css */
+/* Ensure home.css is linked BEFORE products.css, or copy necessary product-card styles here */
+/* For this scenario, assuming home.css general product-card styles are linked. */
+
+
+/* Media Queries for Product Page */
+@media (max-width: 1200px) {
+    .product-grid-full {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .product-page-content {
+        flex-direction: column;
+        align-items: center;
+    }
+    .filter-sidebar {
+        position: static; /* Remove sticky on smaller screens */
+        width: 100%;
+        max-width: 400px; /* Limit width for better appearance */
+        margin-bottom: var(--margin-lg);
+    }
+    .product-grid-full {
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Larger cards on smaller screens */
+    }
+}
+
+@media (max-width: 767px) {
+    .filter-group input[type="number"] {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: var(--margin-sm);
+    }
+    .filter-group input[type="number"]:last-of-type {
+        margin-bottom: 0; /* Remove extra margin for the last one */
+    }
+    .product-grid-full {
+        grid-template-columns: 1fr; /* Stack products on very small screens */
+    }
+}

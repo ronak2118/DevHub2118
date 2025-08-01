@@ -1,0 +1,186 @@
+/* header.css */
+.sticky-header {
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    padding: var(--padding-sm) 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: var(--header-height); /* Ensure consistent height */
+    display: flex;
+    align-items: center;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo a {
+    display: flex; /* Make the whole logo area a flex container for alignment */
+    align-items: center;
+    text-decoration: none; /* Remove underline from logo link */
+    color: var(--text-color); /* Inherit color */
+    font-weight: 700;
+    font-size: 1.5em;
+    gap: 10px;
+}
+
+.logo img {
+    height: 40px; /* Adjust as needed */
+    margin-right: 5px;
+}
+
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    color: var(--text-color);
+    font-weight: 500;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+.header-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.header-icons i {
+    font-size: 1.3em;
+    color: var(--text-color);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.header-icons i:hover {
+    color: var(--primary-color);
+}
+
+.header-btn {
+    padding: 8px 15px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.header-btn:hover {
+    background-color: #0056b3;
+    text-decoration: none; /* Remove underline on hover */
+}
+
+.admin-btn {
+    background-color: var(--success-color);
+}
+
+.admin-btn:hover {
+    background-color: #218838;
+}
+
+.user-profile-icon {
+    font-size: 1.8em; /* Larger icon for user profile */
+    color: var(--primary-color);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.user-profile-icon:hover {
+    color: #0056b3;
+}
+
+.cart-icon {
+    position: relative;
+    font-size: 1.3em;
+    color: var(--text-color);
+    text-decoration: none; /* remove underline from cart icon link */
+    transition: color 0.3s ease;
+}
+
+.cart-icon:hover {
+    color: var(--primary-color);
+}
+
+.cart-item-count {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: var(--danger-color);
+    color: var(--white);
+    font-size: 0.7em;
+    font-weight: 700;
+    border-radius: 50%;
+    padding: 2px 6px;
+    min-width: 18px;
+    text-align: center;
+    line-height: 1;
+    border: 1px solid var(--white); /* Small border for visibility */
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .header-content {
+        flex-direction: column;
+        gap: 15px;
+    }
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+    .header-icons {
+        margin-top: 10px;
+        justify-content: center;
+    }
+    .sticky-header {
+        height: auto; /* Allow height to adjust */
+        padding: 15px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    nav ul {
+        width: 100%;
+        justify-content: center;
+    }
+}

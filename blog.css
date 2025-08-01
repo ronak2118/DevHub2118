@@ -1,0 +1,66 @@
+@charset "UTF-8";
+
+/* src/main/webapp/css/blog.css */
+
+.blog-grid {
+    margin-top: 3rem;
+    margin-bottom: 5rem;
+}
+
+.blog-grid .card {
+    display: flex; /* Ensures card itself is a flex item for even height in grid */
+    flex-direction: column; /* Stacks content within the card */
+    height: 100%; /* Ensures all cards in a row have equal height */
+}
+
+.blog-grid .card-img-top {
+    height: 200px; /* Consistent height for blog post images */
+    object-fit: cover; /* Ensures image fills the space without distortion */
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+.blog-grid .card-body {
+    padding: 1.25rem;
+    flex-grow: 1; /* Allows card body to take up remaining space for consistent card height */
+    display: flex;
+    flex-direction: column;
+}
+
+.blog-grid .card-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #0056b3;
+    margin-bottom: 0.5rem;
+}
+
+.blog-grid .card-text {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #666;
+    margin-bottom: 1rem;
+    flex-grow: 1; /* Allows text to grow and push button to bottom */
+}
+
+.blog-grid .btn {
+    align-self: flex-start; /* Aligns button to the start of its flex container (card-body) */
+}
+
+/* Responsive video embed (using aspect-ratio) */
+.embed-responsive {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Modern, cleaner way for responsive aspect ratios */
+    overflow: hidden;
+    border-top-left-radius: 0.75rem;
+    border-top-right-radius: 0.75rem;
+}
+
+.embed-responsive-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}

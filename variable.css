@@ -1,0 +1,198 @@
+@charset "UTF-8";
+/* variables.css */
+
+:root {
+    /* Colors */
+    --primary-color: #007bff; /* Blue */
+    --secondary-color: #6c757d; /* Gray */
+    --accent-color: #ffc107; /* Yellow for stars/highlights */
+    --white: #ffffff;
+    --light-gray: #f8f9fa; /* Very light gray for backgrounds */
+    --gray: #e9ecef; /* Slightly darker gray */
+    --dark-gray: #dee2e6; /* Border color */
+    --text-color: #343a40; /* Dark text */
+    --light-text-color: #6a6a6a; /* Lighter text */
+    --success-color: #28a745; /* Green */
+    --danger-color: #dc3545; /* Red */
+
+    /* Fonts */
+    --font-family-poppins: 'Poppins', sans-serif;
+    --base-font-size: 16px;
+
+    /* Spacing */
+    --padding-sm: 15px;
+    --padding-md: 30px;
+    --padding-lg: 60px;
+    --margin-sm: 10px;
+    --margin-md: 20px;
+    --margin-lg: 40px;
+
+    /* Borders & Shadows */
+    --border-radius: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --hover-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+
+    /* Header Height */
+    --header-height: 80px;
+}
+
+/* Global styles for body, container, buttons etc. */
+body {
+    font-family: var(--font-family-poppins);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-gray);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1; /* Makes main content take available space, pushing footer down */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--padding-sm);
+}
+
+/* Base button styles */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    font-size: 1em;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: var(--border-radius);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent; /* Consistent border for hover effects */
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Darker blue */
+    border-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--white);
+    border-color: var(--secondary-color);
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268; /* Darker gray */
+    border-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: var(--white);
+    border-color: var(--danger-color);
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+    transform: translateY(-2px);
+    box-shadow: var(--hover-shadow);
+}
+
+/* Star Rating Common Styles */
+.product-rating .fas.fa-star.filled {
+    color: var(--accent-color);
+}
+
+.product-rating .far.fa-star {
+    color: var(--dark-gray);
+}
+
+/* Error and Success Messages */
+.error-message, .success-message {
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 20px;
+    font-weight: 500;
+    text-align: center;
+}
+
+.error-message {
+    background-color: #f8d7da;
+    color: var(--danger-color);
+    border: 1px solid #f5c6cb;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: var(--success-color);
+    border: 1px solid #c3e6cb;
+}
+
+/* General Link Styles */
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Cookie Consent Popup */
+#cookie-consent-popup {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.85);
+    color: var(--white);
+    padding: 15px 25px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 0.9em;
+    box-shadow: var(--box-shadow);
+    z-index: 1000;
+}
+
+#cookie-consent-popup p {
+    margin: 0;
+}
+
+#cookie-consent-popup a {
+    color: var(--accent-color);
+    text-decoration: underline;
+}
+
+#cookie-consent-popup button {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+#cookie-consent-popup button:hover {
+    background-color: #0056b3;
+}

@@ -1,0 +1,105 @@
+@charset "UTF-8";
+
+/* form.css */
+
+.form-page-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - var(--header-height) - 150px); /* Adjust height for forms */
+    padding: var(--padding-lg) 0;
+    background-color: var(--light-gray);
+}
+
+.form-container {
+    background-color: var(--white);
+    padding: var(--padding-lg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 500px; /* Max width for form containers */
+    text-align: center;
+}
+
+.form-container h2 {
+    font-size: 2em;
+    color: var(--primary-color);
+    margin-bottom: var(--margin-lg);
+    position: relative;
+    display: inline-block;
+}
+
+.form-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.form-group {
+    margin-bottom: var(--margin-md);
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"],
+.form-group textarea,
+.form-group select {
+    width: calc(100% - 24px); /* Account for padding */
+    padding: 12px;
+    border: 1px solid var(--dark-gray);
+    border-radius: var(--border-radius);
+    font-size: 1em;
+    color: var(--text-color);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.form-container .btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.2em;
+    margin-top: var(--margin-sm);
+}
+
+.form-link {
+    margin-top: var(--margin-md);
+    font-size: 0.95em;
+    color: var(--light-text-color);
+}
+
+.form-link a {
+    font-weight: 600;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .form-container {
+        padding: var(--padding-md);
+    }
+    .form-container h2 {
+        font-size: 1.8em;
+    }
+}

@@ -1,0 +1,47 @@
+@charset "UTF-8";
+
+/* src/main/webapp/css/about.css */
+
+.about-content-grid {
+    margin-top: 3rem;
+    margin-bottom: 5rem;
+}
+
+.about-content-grid .card {
+    display: flex; /* Make card a flex container */
+    flex-direction: column; /* Stack content vertically */
+    height: 100%; /* Ensure all cards in a row have equal height */
+}
+
+.about-content-grid .card .row.g-0 {
+    flex-grow: 1; /* Allow the row to take available space */
+}
+
+.about-content-grid .card img {
+    border-top-left-radius: 0.75rem;
+    border-bottom-left-radius: 0.75rem;
+    object-fit: cover; /* Ensures image covers its area without distortion */
+    height: 100%; /* Make sure image takes full height of its container */
+    width: 100%; /* Fill the column width */
+}
+
+.about-content-grid .card-body {
+    padding: 1.5rem;
+    display: flex; /* Make body a flex container */
+    flex-direction: column;
+}
+
+/* For smaller screens, stack image and text */
+@media (max-width: 767.98px) {
+    .about-content-grid .card .row.g-0 > div {
+        flex: 0 0 100%; /* Force stacking */
+        max-width: 100%;
+    }
+    .about-content-grid .card img {
+        height: 200px; /* Fixed height for mobile images */
+        border-radius: 0.75rem 0.75rem 0 0; /* Top rounded corners only */
+    }
+    .about-content-grid .card-body {
+        border-radius: 0 0 0.75rem 0.75rem; /* Bottom rounded corners only */
+    }
+}

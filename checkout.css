@@ -1,0 +1,127 @@
+@charset "UTF-8";
+
+/* checkout.css */
+/* Reuses form.css for general form styling */
+
+.checkout-page-main {
+    background-color: var(--light-gray);
+    padding: var(--padding-lg) 0;
+}
+
+.checkout-container {
+    background-color: var(--white);
+    padding: var(--padding-lg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+    max-width: 700px; /* Slightly wider than login/register forms */
+    margin: 0 auto;
+}
+
+.checkout-container h2 {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: var(--margin-lg);
+    position: relative;
+    display: inline-block;
+    width: 100%; /* To center the ::after */
+}
+
+.checkout-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.checkout-section {
+    margin-bottom: var(--margin-lg);
+    padding-bottom: var(--padding-md);
+    border-bottom: 1px solid var(--gray);
+}
+
+.checkout-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: var(--margin-md);
+    padding-bottom: 0;
+}
+
+.checkout-section h3 {
+    font-size: 1.8em;
+    color: var(--text-color);
+    margin-bottom: var(--margin-md);
+    border-left: 5px solid var(--primary-color);
+    padding-left: 15px;
+}
+
+.checkout-summary {
+    background-color: var(--light-gray);
+    border-radius: var(--border-radius);
+    padding: var(--padding-md);
+    margin-top: var(--margin-lg);
+    box-shadow: inset 0 0 5px rgba(0,0,0,0.05);
+}
+
+.checkout-summary h3 {
+    font-size: 1.5em;
+    color: var(--text-color);
+    margin-bottom: var(--margin-md);
+    text-align: center;
+}
+
+.summary-items p {
+    font-size: 1em;
+    color: var(--light-text-color);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px dashed var(--gray);
+}
+.summary-items p:last-child {
+    border-bottom: none;
+}
+
+.summary-total {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: right;
+    margin-top: var(--margin-md);
+    padding-top: var(--margin-sm);
+    border-top: 2px solid var(--primary-color);
+}
+
+.proceed-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.3em;
+    margin-top: var(--margin-lg);
+}
+
+/* Specific styling for payment inputs */
+#cardNumber, #expiryDate, #cvv {
+    font-family: 'Consolas', 'monospace'; /* Monospace for card details */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .checkout-container {
+        padding: var(--padding-md);
+    }
+    .checkout-container h2 {
+        font-size: 2em;
+    }
+    .checkout-section h3 {
+        font-size: 1.5em;
+    }
+    .proceed-btn {
+        font-size: 1.1em;
+    }
+}

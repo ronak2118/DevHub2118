@@ -1,0 +1,241 @@
+@charset "UTF-8";
+
+/* dashboard.css */
+
+.dashboard-page-main {
+    background-color: var(--light-gray);
+    padding: var(--padding-lg) 0;
+}
+
+.dashboard-container {
+    background-color: var(--white);
+    padding: var(--padding-lg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    max-width: 900px; /* Wider for dashboards */
+    margin: 0 auto;
+}
+
+.dashboard-container h2 {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: var(--margin-lg);
+    position: relative;
+    display: inline-block;
+    width: 100%; /* To center the ::after */
+}
+
+.dashboard-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.dashboard-section {
+    margin-bottom: var(--margin-lg);
+    padding: var(--padding-md);
+    border: 1px solid var(--gray);
+    border-radius: var(--border-radius);
+    background-color: var(--white);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.dashboard-section h3 {
+    font-size: 1.8em;
+    color: var(--text-color);
+    margin-bottom: var(--margin-md);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+}
+
+/* Admin Product Management Buttons */
+.dashboard-section button.toggle-form-btn {
+    margin-right: 15px;
+    margin-bottom: 15px;
+    padding: 10px 20px;
+    font-size: 1em;
+}
+
+.admin-form-section {
+    margin-top: var(--margin-lg);
+    padding: var(--padding-md);
+    background-color: var(--light-gray);
+    border-radius: var(--border-radius);
+    border: 1px dashed var(--dark-gray);
+}
+
+.admin-form-section h4 {
+    font-size: 1.5em;
+    color: var(--text-color);
+    margin-bottom: var(--margin-md);
+}
+
+.admin-form-section .btn {
+    margin-top: var(--margin-md);
+    width: auto; /* Buttons inside form section can be smaller */
+    min-width: 120px;
+}
+
+/* Tables for product/order listings */
+.product-admin-table, .order-list {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: var(--margin-md);
+    font-size: 0.95em;
+}
+
+.product-admin-table th, .product-admin-table td {
+    border: 1px solid var(--gray);
+    padding: 12px 15px;
+    text-align: left;
+}
+
+.product-admin-table th {
+    background-color: var(--primary-color);
+    color: var(--white);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.product-admin-table tr:nth-child(even) {
+    background-color: var(--light-gray);
+}
+
+.product-admin-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.product-admin-table img {
+    height: 50px;
+    width: 50px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* User Order List */
+.order-list .order-item {
+    border: 1px solid var(--gray);
+    padding: var(--padding-md);
+    margin-bottom: var(--margin-md);
+    border-radius: var(--border-radius);
+    background-color: var(--white);
+}
+
+.order-list .order-item h4 {
+    font-size: 1.3em;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.order-list .order-item p {
+    margin-bottom: 5px;
+    color: var(--light-text-color);
+}
+
+.order-list .order-products {
+    margin-top: 15px;
+    border-top: 1px dashed var(--gray);
+    padding-top: 15px;
+}
+
+.order-list .order-products h5 {
+    font-size: 1.1em;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.order-list .order-products ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.order-list .order-products li {
+    font-size: 0.95em;
+    color: var(--light-text-color);
+    margin-bottom: 5px;
+    padding-left: 10px;
+    position: relative;
+}
+
+.order-list .order-products li::before {
+    content: '•';
+    color: var(--primary-color);
+    position: absolute;
+    left: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: var(--padding-md);
+    }
+    .dashboard-container h2 {
+        font-size: 2em;
+    }
+    .dashboard-section h3 {
+        font-size: 1.5em;
+    }
+    .product-admin-table, .order-list {
+        display: block;
+        overflow-x: auto; /* Enable horizontal scrolling for tables */
+        white-space: nowrap;
+    }
+    .product-admin-table thead, .product-admin-table tbody, .product-admin-table th, .product-admin-table td, .product-admin-table tr {
+        display: block;
+    }
+    .product-admin-table th, .product-admin-table td {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    .product-admin-table thead {
+        /* Hide table headers (but not display: none;, for accessibility) */
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    .product-admin-table tr {
+        border: 1px solid var(--gray);
+        margin-bottom: 15px;
+        border-radius: var(--border-radius);
+        box-shadow: var(--box-shadow);
+    }
+    .product-admin-table td {
+        border: none;
+        border-bottom: 1px solid var(--gray);
+        position: relative;
+        padding-left: 50%;
+        text-align: right;
+    }
+    .product-admin-table td:before {
+        content: attr(data-label);
+        position: absolute;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: 600;
+        text-align: left;
+        color: var(--text-color);
+    }
+    .product-admin-table td:first-child { border-top-left-radius: var(--border-radius); border-top-right-radius: var(--border-radius); }
+    .product-admin-table td:last-child { border-bottom-left-radius: var(--border-radius); border-bottom-right-radius: var(--border-radius); }
+    
+    /* Admin form buttons stacked */
+    .dashboard-section button.toggle-form-btn {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+/* Add data-label to product-admin-table td in admin_dashboard.jsp for mobile view */
+/* Example: <td data-label="ID:">${product.id}</td> */
